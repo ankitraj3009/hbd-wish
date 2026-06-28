@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aastha 🎂</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:linear-gradient(135deg,#ff9ecf,#ffd6ec,#fff2b2);height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+.container{width:90%;max-width:600px;background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:center;position:relative;}
+h1{color:#ff4081;margin-bottom:20px;}
+button{padding:12px 28px;font-size:18px;margin:15px;border:none;border-radius:10px;cursor:pointer;transition:.3s;}
+.yes{background:#4CAF50;color:#fff;}
+.no{background:#ff4d4d;color:#fff;position:absolute;}
+.next{background:#2196F3;color:#fff;}
+.hidden{display:none;}
+p{font-size:20px;margin-top:15px;color:#444;}
+.final{animation:pop 1s infinite alternate;}
+@keyframes pop{from{transform:scale(1);}to{transform:scale(1.05);}}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="page1">
+<h1>🤭 Question 1</h1>
+<p>Kya tum monkey ho? 🐵</p><br>
+<button class="yes" onclick="next(2)">Yes</button>
+<button class="no" id="no1">No</button>
+</div>
+
+<div id="page2" class="hidden">
+<h1>🎉 Question 2</h1>
+<p>Party de rhi ho? 🍕🎂</p><br>
+<button class="yes" onclick="next(3)">Yes</button>
+<button class="no" id="no2">No</button>
+</div>
+
+<div id="page3" class="hidden">
+<h1>😄 Wow Nice!</h1>
+<p>Party confirmed! 🎊</p><br>
+<button class="next" onclick="next(4)">Next ➜</button>
+</div>
+
+<div id="page4" class="hidden final">
+<h1>🎂 HAPPY BIRTHDAY AASTHA 🎂</h1>
+<p>May your day be filled with lots of happiness, endless smiles, success, good health and amazing memories. 💖</p>
+<br>
+<h2>🥳 Have an awesome year ahead! 🎁</h2>
+<br>
+<p>🎈 Stay Happy</p>
+<p>🌸 Keep Smiling</p>
+<p>✨ Shine Bright</p>
+<p>🍰 Eat Lots of Cake!</p>
+<br><br>
+<h2>🎉 Once Again...</h2>
+<h1 style="color:#ff1493;">Happy Birthday Aastha ❤️</h1>
+</div>
+</div>
+
+<script>
+function next(num){
+for(let i=1;i<=4;i++){
+let page=document.getElementById("page"+i);
+if(page) page.classList.add("hidden");
+}
+document.getElementById("page"+num).classList.remove("hidden");
+}
+function move(btn){
+const c=document.querySelector(".container");
+const maxX=c.clientWidth-btn.offsetWidth;
+const maxY=c.clientHeight-btn.offsetHeight;
+btn.style.left=Math.random()*maxX+"px";
+btn.style.top=Math.random()*maxY+"px";
+}
+let no1=document.getElementById("no1");
+let no2=document.getElementById("no2");
+["mouseover","click","touchstart"].forEach(event=>{
+no1.addEventListener(event,()=>move(no1));
+no2.addEventListener(event,()=>move(no2));
+});
+window.onload=()=>{move(no1);move(no2);}
+</script>
+</body>
+</html>
